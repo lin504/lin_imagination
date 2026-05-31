@@ -1,0 +1,35 @@
+<!-- custom-tab-bar/index.wxml -->
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tab-item {{selected === index ? 'active' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bind:tap="switchTab"
+  >
+    <!-- Exhibition icon -->
+    <view wx:if="{{index === 0}}" class="tab-icon">
+      <view class="icon-grid {{selected === 0 ? 'icon-active' : ''}}">
+        <view class="grid-cell"></view><view class="grid-cell"></view>
+        <view class="grid-cell"></view><view class="grid-cell"></view>
+      </view>
+    </view>
+    <!-- Creation icon -->
+    <view wx:elif="{{index === 1}}" class="tab-icon">
+      <view class="icon-create {{selected === 1 ? 'icon-active' : ''}}">
+        <view class="create-outer"></view>
+        <view class="create-inner"></view>
+        <view class="create-hand"></view>
+      </view>
+    </view>
+    <!-- Mine icon -->
+    <view wx:else class="tab-icon">
+      <view class="icon-mine {{selected === 2 ? 'icon-active' : ''}}">
+        <view class="mine-head"></view>
+        <view class="mine-body"></view>
+      </view>
+    </view>
+    <text class="tab-label {{selected === index ? 'active' : ''}}">{{item.text}}</text>
+  </view>
+</view>

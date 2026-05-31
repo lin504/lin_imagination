@@ -1,0 +1,218 @@
+/* pages/creation/creation.wxss */
+
+/* ═══ Design System (same as exhibition / mine) ═══
+   bg: #FAFAF8  |  surface: #FFFFFF  |  border: #EBEBE5
+   text: #1A1A1A  |  secondary: #A0A09A  |  muted: #C4C4BC
+   title: 28rpx/600  |  body: 26rpx  |  caption: 22rpx  |  tiny: 20rpx
+   radius: 16rpx  |  section-gap: 40rpx  |  pad-h: 30rpx  |  pad-b: 140rpx
+   btn-primary: 30rpx  |  btn-outline: 26rpx
+   ═══════════════════════════════════════════════════ */
+
+.page {
+  height: 100vh;
+  background: #FAFAF8;
+}
+
+.container {
+  padding: 32rpx 30rpx 140rpx;
+}
+
+/* ── Section ── */
+.section { margin-top: 40rpx; }
+
+.section-label {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #A0A09A;
+  letter-spacing: 1rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+/* ── Prompt Input ── */
+.prompt-input {
+  width: 100%;
+  min-height: 180rpx;
+  border: 1rpx solid #EBEBE5;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #1A1A1A;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+.char-hint {
+  text-align: right;
+  font-size: 22rpx;
+  color: #C4C4BC;
+  margin-top: 8rpx;
+}
+
+/* ── Tags ── */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 26rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #5C5C55;
+  background: #FFFFFF;
+  border: 1rpx solid #EBEBE5;
+  white-space: nowrap;
+}
+.tag:active { opacity: 0.88; }
+
+.history-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 26rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #6B6B63;
+  background: #F5F5F0;
+  border: 1rpx solid transparent;
+  white-space: nowrap;
+}
+.history-chip:active { opacity: 0.88; }
+
+/* ── Buttons ── */
+.btn-primary {
+  background: #1A1A1A;
+  color: #FAFAF8;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 24rpx;
+  text-align: center;
+  border: none;
+  letter-spacing: 1rpx;
+}
+.btn-primary:active { opacity: 0.85; }
+.btn-primary[disabled] { background: #F0F0EB; color: #C4C4BC; }
+
+.btn-outline {
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border: 1rpx solid #D0D0C8;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 22rpx;
+  text-align: center;
+  letter-spacing: 0.5rpx;
+}
+.btn-outline:active { background: #FAFAF8; }
+
+.flex-1 { flex: 1; }
+
+/* ── Result ── */
+.result-wrap {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s, opacity 0.35s, margin 0.45s;
+  margin-top: 0;
+}
+.result-wrap.visible {
+  max-height: 900rpx;
+  opacity: 1;
+  margin-top: 40rpx;
+}
+.result-art {
+  width: 100%;
+  height: 480rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid #EBEBE5;
+}
+.result-art-img {
+  width: 100%;
+  height: 480rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid #EBEBE5;
+}
+
+.action-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+/* ── Art tones (shared palette) ── */
+.art-tone-0  { background: #E8E0D8; }
+.art-tone-1  { background: #D8DFE4; }
+.art-tone-2  { background: #E4D8D8; }
+.art-tone-3  { background: #D8E4DC; }
+.art-tone-4  { background: #DCD8E0; }
+.art-tone-5  { background: #E0D8D0; }
+.art-tone-6  { background: #D0D4DC; }
+.art-tone-7  { background: #DCE0D4; }
+.art-tone-8  { background: #D8D4DE; }
+.art-tone-9  { background: #E4DCD4; }
+.art-tone-10 { background: #D4D8E0; }
+.art-tone-11 { background: #DED8D4; }
+
+/* ── Loading Overlay ── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(250,250,248,0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.loading-box { text-align: center; }
+
+.loading-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-top: 28rpx;
+}
+
+/* ── Progress Bar ── */
+.progress-wrap {
+  margin-top: 28rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 0 20rpx;
+}
+.progress-track {
+  flex: 1;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #F0F0EB;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4rpx;
+  background: #1A1A1A;
+  transition: width 0.25s ease;
+}
+.progress-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  min-width: 72rpx;
+  text-align: right;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner-lg {
+  width: 64rpx;
+  height: 64rpx;
+  border: 4rpx solid #EBEBE5;
+  border-top-color: #A0A09A;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin: 0 auto;
+}

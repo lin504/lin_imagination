@@ -1,0 +1,145 @@
+/* pages/detail/detail.wxss */
+
+/* ═══ Design System (same as exhibition / creation / mine) ═══
+   bg: #FAFAF8  |  surface: #FFFFFF  |  border: #EBEBE5
+   text: #1A1A1A  |  secondary: #A0A09A  |  muted: #C4C4BC
+   title: 28rpx/600  |  body: 26rpx  |  caption: 22rpx  |  tiny: 20rpx
+   radius: 16rpx  |  section-gap: 40rpx  |  pad-h: 30rpx  |  pad-b: 140rpx
+   btn-primary: 30rpx  |  btn-outline: 26rpx
+   ═══════════════════════════════════════════════════ */
+
+.page {
+  height: 100vh;
+  background: #FAFAF8;
+}
+
+/* ── Artwork ── */
+.artwork {
+  width: 100%;
+  height: 600rpx;
+  position: relative;
+  overflow: hidden;
+}
+.artwork-img {
+  width: 100%;
+  height: 600rpx;
+}
+.artwork-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 65% 70%, rgba(0,0,0,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ── Sections ── */
+.section {
+  padding: 32rpx 30rpx;
+}
+.section + .section {
+  border-top: 1rpx solid #F0F0EB;
+}
+
+/* ── Prompt ── */
+.prompt-full {
+  font-size: 28rpx;
+  color: #1A1A1A;
+  line-height: 1.75;
+  letter-spacing: 0.5rpx;
+}
+
+/* ── Meta ── */
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 10rpx 0;
+}
+.meta-icon {
+  font-size: 28rpx;
+  width: 40rpx;
+  text-align: center;
+}
+.meta-text {
+  font-size: 26rpx;
+  color: #6B6B63;
+}
+.style-tag {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #6B6B63;
+  background: #F5F5F0;
+  margin-right: 12rpx;
+}
+
+/* ── Action Buttons ── */
+.action-row {
+  display: flex;
+  gap: 20rpx;
+}
+.btn-primary {
+  background: #1A1A1A;
+  color: #FAFAF8;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 24rpx;
+  text-align: center;
+  border: none;
+  letter-spacing: 1rpx;
+}
+.btn-primary:active { opacity: 0.85; }
+
+.btn-outline {
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border: 1rpx solid #D0D0C8;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 22rpx;
+  text-align: center;
+  letter-spacing: 0.5rpx;
+}
+.btn-outline:active { background: #FAFAF8; }
+
+.flex-1 { flex: 1; }
+
+/* ── Section Label ── */
+.section-label {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #A0A09A;
+  letter-spacing: 1rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* ── Related Works ── */
+.related-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16rpx;
+}
+.related-item {
+  aspect-ratio: 3 / 4;
+  border-radius: 16rpx;
+  border: 1rpx solid #EBEBE5;
+}
+.related-item:active { opacity: 0.88; }
+
+/* ── Art tones (shared palette) ── */
+.art-tone-0  { background: #E8E0D8; }
+.art-tone-1  { background: #D8DFE4; }
+.art-tone-2  { background: #E4D8D8; }
+.art-tone-3  { background: #D8E4DC; }
+.art-tone-4  { background: #DCD8E0; }
+.art-tone-5  { background: #E0D8D0; }
+.art-tone-6  { background: #D0D4DC; }
+.art-tone-7  { background: #DCE0D4; }
+.art-tone-8  { background: #D8D4DE; }
+.art-tone-9  { background: #E4DCD4; }
+.art-tone-10 { background: #D4D8E0; }
+.art-tone-11 { background: #DED8D4; }

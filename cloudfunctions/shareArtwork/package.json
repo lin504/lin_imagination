@@ -1,0 +1,7 @@
+{
+  "name": "shareArtwork",
+  "version": "1.0.0",
+  "description": "分享画作到展览广场",
+  "main": "index.js",
+  "dependencies": { "wx-server-sdk": "latest" }
+}

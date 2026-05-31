@@ -1,0 +1,317 @@
+/* pages/mine/mine.wxss */
+
+/* ═══ Design System (same as exhibition / creation) ═══
+   bg: #FAFAF8  |  surface: #FFFFFF  |  border: #EBEBE5
+   text: #1A1A1A  |  secondary: #A0A09A  |  muted: #C4C4BC
+   title: 28rpx/600  |  body: 26rpx  |  caption: 22rpx  |  tiny: 20rpx
+   radius: 16rpx  |  section-gap: 40rpx  |  pad-h: 30rpx  |  pad-b: 140rpx
+   btn-primary: 30rpx  |  btn-outline: 26rpx
+   ═══════════════════════════════════════════════════ */
+
+.page {
+  height: 100vh;
+  background: #FAFAF8;
+}
+
+/* ── Logged Out ── */
+.logout-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 30rpx 0;
+  text-align: center;
+}
+/* 头像选择按钮 */
+.avatar-btn {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0 0 40rpx;
+  background: #F0F0EB;
+  border: 1rpx solid #EBEBE5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.avatar-btn::after { border: none; }
+.avatar-btn-text {
+  font-size: 56rpx;
+  line-height: 1;
+  color: #C4C4BC;
+}
+.avatar-preview-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* 昵称输入 */
+.nickname-section {
+  width: 100%;
+  margin-bottom: 24rpx;
+}
+.nickname-input {
+  width: 100%;
+  padding: 24rpx 28rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid #EBEBE5;
+  font-size: 28rpx;
+  text-align: center;
+  background: #FFFFFF;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+.logout-title {
+  font-size: 28rpx;
+  color: #A0A09A;
+  font-weight: 600;
+}
+.logout-desc {
+  font-size: 26rpx;
+  color: #C4C4BC;
+  margin-top: 8rpx;
+  margin-bottom: 56rpx;
+}
+
+.btn-wechat {
+  width: 100%;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  background: #1A1A1A;
+  color: #FAFAF8;
+  border: none;
+  letter-spacing: 1rpx;
+}
+.btn-wechat:active { opacity: 0.85; }
+
+.privacy-hint {
+  font-size: 22rpx;
+  color: #C4C4BC;
+  margin-top: 24rpx;
+}
+
+/* ── Logged In ── */
+.login-wrap {
+  padding: 0 30rpx 140rpx;
+}
+
+/* ── Profile ── */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 40rpx 0;
+}
+.avatar-sm {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: #F0F0EB;
+  border: 1rpx solid #EBEBE5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+}
+.avatar-sm-img {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  border: 1rpx solid #EBEBE5;
+}
+.profile-info { flex: 1; }
+.profile-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+.points-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+  margin-top: 8rpx;
+}
+.points-value {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  letter-spacing: -1rpx;
+}
+.points-unit {
+  font-size: 22rpx;
+  color: #A0A09A;
+}
+
+/* ── Card ── */
+.card {
+  background: #FFFFFF;
+  border: 1rpx solid #EBEBE5;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+/* ── Check-in ── */
+.checkin-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+.checkin-streak {
+  font-size: 22rpx;
+  color: #A0A09A;
+  margin-top: 4rpx;
+  display: block;
+}
+.checkin-btn {
+  padding: 16rpx 36rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border: 1rpx solid #D0D0C8;
+  white-space: nowrap;
+}
+.checkin-btn:active { opacity: 0.85; }
+.checkin-btn.done {
+  border-color: #D0D0C8;
+  color: #C4C4BC;
+}
+
+/* ── Progress ── */
+.progress-track {
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #F0F0EB;
+  overflow: hidden;
+  margin: 24rpx 0 10rpx;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4rpx;
+  background: #1A1A1A;
+  transition: width 0.5s;
+}
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20rpx;
+  color: #C4C4BC;
+}
+
+/* ── Day dots ── */
+.day-dots {
+  display: flex;
+  gap: 16rpx;
+  justify-content: center;
+  margin-top: 24rpx;
+}
+.day-dot {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+.day-dot.done    { background: #1A1A1A; color: #FAFAF8; }
+.day-dot.today   { background: #FFFFFF; color: #1A1A1A; border: 2rpx solid #1A1A1A; }
+.day-dot.pending { background: #F5F5F0; color: #C4C4BC; }
+
+/* ── History ── */
+.history-section { margin-top: 40rpx; }
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 24rpx;
+  display: block;
+}
+.history-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+.history-item {
+  background: #FFFFFF;
+  border: 1rpx solid #EBEBE5;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.history-item:active { opacity: 0.88; }
+.history-thumb {
+  width: 100%;
+  height: 220rpx;
+}
+.history-thumb-img {
+  width: 100%;
+  height: 220rpx;
+}
+.history-body {
+  padding: 20rpx 26rpx;
+}
+.history-prompt {
+  font-size: 26rpx;
+  color: #1A1A1A;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  letter-spacing: 0.5rpx;
+}
+.history-date {
+  font-size: 22rpx;
+  color: #A0A09A;
+  margin-top: 10rpx;
+  display: block;
+}
+.history-empty {
+  text-align: center;
+  padding: 80rpx 0;
+  font-size: 26rpx;
+  color: #C4C4BC;
+}
+
+/* ── Art tones (shared palette) ── */
+.art-tone-0  { background: #E8E0D8; }
+.art-tone-1  { background: #D8DFE4; }
+.art-tone-2  { background: #E4D8D8; }
+.art-tone-3  { background: #D8E4DC; }
+.art-tone-4  { background: #DCD8E0; }
+.art-tone-5  { background: #E0D8D0; }
+.art-tone-6  { background: #D0D4DC; }
+.art-tone-7  { background: #DCE0D4; }
+.art-tone-8  { background: #D8D4DE; }
+.art-tone-9  { background: #E4DCD4; }
+.art-tone-10 { background: #D4D8E0; }
+.art-tone-11 { background: #DED8D4; }
+
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+/* ── Logout ── */
+.logout-section {
+  margin-top: 40rpx;
+  padding-bottom: 40rpx;
+  text-align: center;
+}
+.btn-logout {
+  padding: 22rpx 0;
+  width: 100%;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  background: #FFFFFF;
+  color: #8B2C2C;
+  border: 1rpx solid #EBEBE5;
+  letter-spacing: 1rpx;
+}
+.btn-logout:active { opacity: 0.88; }

@@ -1,0 +1,58 @@
+<!-- pages/exhibition/exhibition.wxml -->
+<scroll-view
+  class="page"
+  scroll-y
+  refresher-enabled
+  refresher-triggered="{{refreshing}}"
+  bind:refresherrefresh="onRefresh"
+  bind:scrolltolower="onLoadMore"
+  lower-threshold="200"
+>
+
+  <!-- Waterfall -->
+  <view class="waterfall">
+    <!-- Left column -->
+    <view class="waterfall-col">
+      <block wx:for="{{leftList}}" wx:key="id">
+        <view class="card" data-id="{{item._id}}" bind:tap="onCardTap">
+          <image
+            wx:if="{{item.imageUrl}}"
+            class="art-img"
+            src="{{item.imageUrl}}"
+            mode="widthFix"
+          />
+          <view wx:else class="art-img art-placeholder"></view>
+          <view class="card-body">
+            <text class="card-prompt">{{item.prompt}}</text>
+            <text class="card-author">{{item.author}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+    <!-- Right column -->
+    <view class="waterfall-col">
+      <block wx:for="{{rightList}}" wx:key="id">
+        <view class="card" data-id="{{item._id}}" bind:tap="onCardTap">
+          <image
+            wx:if="{{item.imageUrl}}"
+            class="art-img"
+            src="{{item.imageUrl}}"
+            mode="widthFix"
+          />
+          <view wx:else class="art-img art-placeholder"></view>
+          <view class="card-body">
+            <text class="card-prompt">{{item.prompt}}</text>
+            <text class="card-author">{{item.author}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- Loader -->
+  <view class="loader" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="loader-text">加载更多作品</text>
+  </view>
+
+</scroll-view>

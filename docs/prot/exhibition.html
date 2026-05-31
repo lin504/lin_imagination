@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>展览广场</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #FAFAF8;
+    width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    -webkit-font-smoothing: antialiased;
+    color: #1A1A1A;
+  }
+
+  /* Nav */
+  .nav-bar {
+    height: 44px;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 0.5px solid #EBEBE5;
+  }
+  .nav-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1A1A1A;
+    letter-spacing: 1px;
+  }
+
+  /* Waterfall */
+  .waterfall {
+    column-count: 2;
+    column-gap: 12px;
+    padding: 16px 16px 88px;
+  }
+  .card {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    background: #FFFFFF;
+    border: 0.5px solid #EBEBE5;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+    cursor: pointer;
+  }
+  .card:hover { border-color: #C4C4BC; }
+  .card:active { transform: scale(0.985); }
+
+  /* Art placeholder */
+  .art {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.10) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .art-1  { background: #E8E0D8; }
+  .art-2  { background: #D8DFE4; }
+  .art-3  { background: #E4D8D8; }
+  .art-4  { background: #D8E4DC; }
+  .art-5  { background: #DCD8E0; }
+  .art-6  { background: #E0D8D0; }
+  .art-7  { background: #D0D4DC; }
+  .art-8  { background: #DCE0D4; }
+  .art-9  { background: #D8D4DE; }
+  .art-10 { background: #E4DCD4; }
+  .art-11 { background: #D4D8E0; }
+  .art-12 { background: #DED8D4; }
+
+  .card-body {
+    padding: 12px 14px;
+  }
+  .card-prompt {
+    font-size: 13px;
+    color: #1A1A1A;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    letter-spacing: 0.2px;
+  }
+  .card-author {
+    font-size: 11px;
+    color: #A0A09A;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Loading */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 1.5px solid #EBEBE5;
+    border-top-color: #8C8C88;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+
+  /* Tab bar */
+  .tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 430px;
+    height: 84px;
+    padding-bottom: 20px;
+    background: rgba(250,250,248,0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 0.5px solid #EBEBE5;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 200;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 4px 16px;
+  }
+  .tab-label {
+    font-size: 10px;
+    color: #BFBFB8;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .tab-item.active .tab-label { color: #1A1A1A; }
+  .tab-icon { width: 20px; height: 20px; color: #BFBFB8; }
+  .tab-item.active .tab-icon { color: #1A1A1A; }
+
+  body::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <span class="nav-title">展览广场</span>
+</div>
+
+<div class="waterfall" id="waterfall">
+
+  <!-- 1 -->
+  <div class="card">
+    <div class="art art-1" style="height:230px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">夕阳下的樱花树下，少女与猫，温暖治愈系插画风格</p>
+      <p class="card-author">樱花画师</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <div class="art art-2" style="height:165px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">深海星空，发光水母群，梦幻海洋世界</p>
+      <p class="card-author">深海漫步</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <div class="art art-3" style="height:195px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">赛博朋克城市夜景，霓虹灯下的雨巷，电影级光影</p>
+      <p class="card-author">霓虹造梦者</p>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <div class="art art-4" style="height:250px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">宫崎骏风格田园风光，蓝天白云，绿色山丘与白色风车</p>
+      <p class="card-author">风之谷居民</p>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="art art-5" style="height:175px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">水墨山水画，孤舟蓑笠翁，独钓寒江雪</p>
+      <p class="card-author">墨韵江南</p>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card">
+    <div class="art art-6" style="height:220px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">梵高星空风格，漩涡星云与柏树，后印象派油画质感</p>
+      <p class="card-author">星空下的调色盘</p>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card">
+    <div class="art art-7" style="height:185px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">极光下的冰雪城堡，水晶般透明，童话世界</p>
+      <p class="card-author">极光旅人</p>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card">
+    <div class="art art-8" style="height:205px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">奇幻森林精灵村落，发光蘑菇与萤火虫，唯美插画</p>
+      <p class="card-author">林中精灵</p>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card">
+    <div class="art art-9" style="height:240px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">蒸汽朋克飞艇，云层之上的冒险，齿轮与铜管机械美学</p>
+      <p class="card-author">齿轮幻想家</p>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card">
+    <div class="art art-10" style="height:170px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">秋日枫叶林，金色阳光穿透树冠，温暖柔焦摄影</p>
+      <p class="card-author">秋日收藏家</p>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="card">
+    <div class="art art-11" style="height:195px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">粉黛乱子草花海，少女背影，梦幻柔焦人像摄影</p>
+      <p class="card-author">光影捕手</p>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card">
+    <div class="art art-12" style="height:235px;"></div>
+    <div class="card-body">
+      <p class="card-prompt">太空站视角的地球日出，璀璨银河背景，超写实科幻</p>
+      <p class="card-author">星际航行者</p>
+    </div>
+  </div>
+
+</div>
+
+<div style="text-align:center;padding:8px 0 100px;display:flex;align-items:center;justify-content:center;gap:8px;">
+  <div class="spinner"></div>
+  <span style="font-size:12px;color:#A0A09A;">加载更多作品</span>
+</div>
+
+<div class="tab-bar">
+  <div class="tab-item active">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span class="tab-label">展览</span>
+  </div>
+  <div class="tab-item">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12,6 12,12 16,14"/></svg>
+    <span class="tab-label">创作</span>
+  </div>
+  <div class="tab-item">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    <span class="tab-label">我的</span>
+  </div>
+</div>
+
+<script>
+  let loading = false;
+  const waterfall = document.getElementById('waterfall');
+
+  // Art class name → index mapping
+  function getArtIndex(card) {
+    const artDiv = card.querySelector('.art');
+    if (!artDiv) return 0;
+    for (let i = 0; i < 12; i++) {
+      if (artDiv.classList.contains('art-' + (i + 1))) return i;
+    }
+    return 0;
+  }
+
+  // Generate a plausible date
+  const dates = [
+    '2026-05-30 14:23', '2026-05-30 09:15', '2026-05-29 21:42',
+    '2026-05-29 16:08', '2026-05-28 11:30', '2026-05-28 19:55',
+    '2026-05-27 08:20', '2026-05-27 22:10', '2026-05-26 15:45',
+    '2026-05-26 07:30', '2026-05-25 18:00', '2026-05-25 12:15'
+  ];
+
+  // Attach click handler to a card
+  function attachClick(card, index) {
+    card.addEventListener('click', () => {
+      const prompt = card.querySelector('.card-prompt')?.textContent || '';
+      const author = card.querySelector('.card-author')?.textContent || '';
+      const artIdx = getArtIndex(card);
+      const date = dates[index % dates.length];
+      const url = 'detail.html?prompt=' + encodeURIComponent(prompt)
+        + '&author=' + encodeURIComponent(author)
+        + '&art=' + artIdx
+        + '&date=' + encodeURIComponent(date);
+      window.location.href = url;
+    });
+  }
+
+  // Bind all existing cards
+  let cardIndex = 0;
+  waterfall.querySelectorAll('.card').forEach(card => {
+    attachClick(card, cardIndex++);
+  });
+
+  // Infinite scroll
+  window.addEventListener('scroll', () => {
+    if (loading) return;
+    const bottom = window.innerHeight + window.scrollY;
+    if (document.body.scrollHeight - bottom < 240) {
+      loading = true;
+      setTimeout(() => {
+        loading = false;
+        const cards = waterfall.querySelectorAll('.card');
+        Array.from(cards).slice(2, 6).forEach(c => {
+          const clone = c.cloneNode(true);
+          attachClick(clone, cardIndex++);
+          waterfall.appendChild(clone);
+        });
+        const loader = document.querySelector('.spinner').parentElement;
+        waterfall.appendChild(loader);
+      }, 1000);
+    }
+  });
+</script>
+
+</body>
+</html>

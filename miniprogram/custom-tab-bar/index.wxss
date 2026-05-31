@@ -1,0 +1,112 @@
+/* custom-tab-bar/index.wxss */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 100rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(250, 250, 248, 0.92);
+  border-top: 1rpx solid #EBEBE5;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  padding: 8rpx 32rpx;
+  position: relative;
+}
+
+.tab-label {
+  font-size: 20rpx;
+  color: #BFBFB8;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+.tab-label.active { color: #1A1A1A; }
+
+.tab-icon {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Exhibition icon (2×2 grid) ── */
+.icon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rpx;
+  width: 32rpx;
+  height: 32rpx;
+}
+.grid-cell {
+  background: #BFBFB8;
+  border-radius: 4rpx;
+  transition: background 0.2s;
+}
+.icon-grid.icon-active .grid-cell { background: #1A1A1A; }
+
+/* ── Creation icon (circle + hand) ── */
+.icon-create {
+  width: 34rpx; height: 34rpx;
+  position: relative;
+}
+.create-outer {
+  width: 30rpx; height: 30rpx;
+  border: 3rpx solid #BFBFB8;
+  border-radius: 50%;
+  position: absolute;
+  top: 0; left: 0;
+  transition: border-color 0.2s;
+}
+.icon-create.icon-active .create-outer { border-color: #1A1A1A; }
+.create-inner {
+  width: 6rpx; height: 6rpx;
+  background: #BFBFB8;
+  border-radius: 50%;
+  position: absolute;
+  top: 12rpx; left: 12rpx;
+  transition: background 0.2s;
+}
+.icon-create.icon-active .create-inner { background: #1A1A1A; }
+.create-hand {
+  width: 3rpx; height: 12rpx;
+  background: #BFBFB8;
+  border-radius: 2rpx;
+  position: absolute;
+  top: 12rpx; left: 23rpx;
+  transform: rotate(30deg);
+  transition: background 0.2s;
+}
+.icon-create.icon-active .create-hand { background: #1A1A1A; }
+
+/* ── Mine icon (person silhouette) ── */
+.icon-mine {
+  width: 30rpx; height: 32rpx;
+  position: relative;
+}
+.mine-head {
+  width: 14rpx; height: 14rpx;
+  border: 3rpx solid #BFBFB8;
+  border-radius: 50%;
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  transition: border-color 0.2s;
+}
+.icon-mine.icon-active .mine-head { border-color: #1A1A1A; }
+.mine-body {
+  width: 24rpx; height: 12rpx;
+  border: 3rpx solid #BFBFB8;
+  border-radius: 12rpx 12rpx 0 0;
+  border-bottom: none;
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  transition: border-color 0.2s;
+}
+.icon-mine.icon-active .mine-body { border-color: #1A1A1A; }

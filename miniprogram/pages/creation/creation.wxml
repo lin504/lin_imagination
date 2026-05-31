@@ -1,0 +1,90 @@
+<!-- pages/creation/creation.wxml -->
+<scroll-view class="page" scroll-y>
+
+  <view class="container">
+
+    <!-- Prompt Input -->
+    <text class="section-label">描述画面</text>
+    <textarea
+      class="prompt-input"
+      value="{{promptText}}"
+      placeholder="输入绘画提示词，描述画面内容、风格、色彩……"
+      maxlength="500"
+      bind:input="onPromptInput"
+      disabled="{{isGenerating}}"
+    />
+    <view class="char-hint">{{promptLength}} / 500</view>
+
+    <!-- Template Tags -->
+    <view class="section">
+      <text class="section-label">提示词模板</text>
+      <view class="tag-row">
+        <text
+          wx:for="{{templates}}"
+          wx:key="label"
+          class="tag"
+          data-prompt="{{item.prompt}}"
+          bind:tap="onTemplateTap"
+        >{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- History Prompts -->
+    <view class="section" wx:if="{{historyPrompts.length}}">
+      <text class="section-label">历史提示词</text>
+      <view class="tag-row">
+        <text
+          wx:for="{{historyPrompts}}"
+          wx:key="*this"
+          class="history-chip"
+          data-prompt="{{item}}"
+          bind:tap="onHistoryTap"
+        >{{item.length > 12 ? item.slice(0,12) + '…' : item}}</text>
+      </view>
+    </view>
+
+    <!-- Generate Button -->
+    <view class="section">
+      <button
+        class="btn-primary"
+        disabled="{{!promptLength || isGenerating}}"
+        bind:tap="onGenerate"
+      >{{isGenerating ? '⏳ 生成中…' : '开始生成'}}</button>
+    </view>
+
+    <!-- Result Area -->
+    <view class="result-wrap {{showResult ? 'visible' : ''}}">
+      <image
+        wx:if="{{resultImage}}"
+        class="result-art-img"
+        src="{{resultImage}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="result-art"></view>
+      <view class="action-row">
+        <button class="btn-primary flex-1" bind:tap="onShare">
+          分享到展览
+        </button>
+        <button class="btn-outline flex-1" bind:tap="onSave">
+          保存至相册 −30
+        </button>
+      </view>
+    </view>
+
+  </view>
+
+</scroll-view>
+
+<!-- Loading Overlay -->
+<view class="loading-overlay" wx:if="{{isGenerating}}">
+  <view class="loading-box">
+    <view class="spinner-lg"></view>
+    <text class="loading-title">AI 正在创作</text>
+    <view class="progress-wrap">
+      <view class="progress-track">
+        <view class="progress-fill" style="width:{{progress}}%;"></view>
+      </view>
+      <text class="progress-text">{{progress}}%</text>
+    </view>
+  </view>
+</view>

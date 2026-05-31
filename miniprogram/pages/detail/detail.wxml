@@ -1,0 +1,45 @@
+<!-- pages/detail/detail.wxml -->
+<scroll-view class="page" scroll-y>
+
+  <!-- Artwork Display -->
+  <image
+    wx:if="{{imageUrl}}"
+    class="artwork-img"
+    src="{{imageUrl}}"
+    mode="aspectFill"
+  />
+  <view wx:else class="artwork art-tone-{{artTone}}">
+    <view class="artwork-overlay"></view>
+  </view>
+
+  <!-- Prompt -->
+  <view class="section">
+    <text class="prompt-full">{{prompt}}</text>
+  </view>
+
+  <!-- Meta -->
+  <view class="section">
+    <view class="meta-row">
+      <text class="meta-icon">👤</text>
+      <text class="meta-text">{{author}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-icon">📅</text>
+      <text class="meta-text">{{date}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-icon">🎨</text>
+      <text class="style-tag">{{styleLabel}}</text>
+      <text class="style-tag">AI 生成</text>
+    </view>
+  </view>
+
+  <!-- Actions -->
+  <view class="section action-row">
+    <button class="btn-primary flex-1" bind:tap="onShare">分享到展览</button>
+    <button class="btn-outline flex-1" bind:tap="onSave">保存至相册 −30</button>
+  </view>
+
+  <view style="height:120rpx;"></view>
+
+</scroll-view>

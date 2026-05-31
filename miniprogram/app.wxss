@@ -1,0 +1,93 @@
+/**app.wxss**/
+page {
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --border: #EBEBE5;
+  --border-light: #F0F0EB;
+  --text: #1A1A1A;
+  --text-secondary: #A0A09A;
+  --text-tertiary: #C4C4BC;
+  --text-muted: #6B6B63;
+
+  background: var(--bg);
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Utility ── */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.text-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border: 1rpx solid var(--border);
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  padding: 24rpx;
+  text-align: center;
+  border: none;
+  letter-spacing: 1rpx;
+}
+.btn-primary:active { opacity: 0.85; }
+.btn-primary[disabled] { background: #F0F0EB; color: #C4C4BC; }
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border: 1rpx solid #D0D0C8;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 22rpx;
+  text-align: center;
+  letter-spacing: 0.5rpx;
+}
+.btn-outline:active { background: var(--bg); }
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  top: 120rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  padding: 18rpx 44rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  z-index: 9999;
+  white-space: nowrap;
+  letter-spacing: 0.5rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.12);
+}
+.toast.success { background: #2D5A3D; }
+.toast.error { background: #8B2C2C; }
+.toast.warning { background: #6B5A20; }
+
+/* ── Tags ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 26rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #5C5C55;
+  background: var(--surface);
+  border: 1rpx solid var(--border);
+  white-space: nowrap;
+}
+.tag:active { opacity: 0.88; }

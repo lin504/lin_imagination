@@ -1,0 +1,135 @@
+<!-- pages/mine/mine.wxml -->
+<scroll-view class="page" scroll-y>
+
+  <!-- ═══ LOGGED OUT ═══ -->
+  <view class="logout-wrap" wx:if="{{!isLoggedIn}}">
+
+    <!-- 头像选择 -->
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image
+        wx:if="{{avatarUrl}}"
+        class="avatar-preview-img"
+        src="{{avatarUrl}}"
+        mode="aspectFill"
+      />
+      <text wx:else class="avatar-btn-text">👤</text>
+    </button>
+
+    <text class="logout-title">授权登录</text>
+    <text class="logout-desc">登录后可查看积分与创作记录</text>
+
+    <!-- 昵称输入 -->
+    <view class="nickname-section">
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="点击获取微信昵称"
+        value="{{nickName}}"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
+      />
+    </view>
+
+    <!-- 登录按钮 -->
+    <button
+      class="btn-wechat"
+      bind:tap="onConfirmLogin"
+      disabled="{{!nickName || loginLoading}}"
+    >
+      {{loginLoading ? '登录中…' : '微信一键登录'}}
+    </button>
+    <text class="privacy-hint">仅获取公开头像与昵称</text>
+  </view>
+
+  <!-- ═══ LOGGED IN ═══ -->
+  <view class="login-wrap" wx:else>
+
+    <!-- Profile -->
+    <view class="profile">
+      <image
+        wx:if="{{hasAvatarImg}}"
+        class="avatar-sm-img"
+        src="{{userAvatar}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="avatar-sm">{{userAvatar}}</view>
+      <view class="profile-info">
+        <text class="profile-name">{{userName}}</text>
+        <view class="points-row">
+          <text class="points-value">{{points}}</text>
+          <text class="points-unit">积分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Check-in Card -->
+    <view class="card checkin-card">
+      <view class="flex-between">
+        <view>
+          <text class="checkin-title">每日签到</text>
+          <text class="checkin-streak">已连续签到 {{checkinStreak}} 天</text>
+        </view>
+        <button
+          class="checkin-btn {{hasCheckedInToday ? 'done' : ''}}"
+          disabled="{{hasCheckedInToday}}"
+          bind:tap="onCheckin"
+        >{{hasCheckedInToday ? '今日已签到' : '签到领积分'}}</button>
+      </view>
+
+      <!-- Progress -->
+      <view class="progress-track">
+        <view class="progress-fill" style="width:{{checkinProgress}}%;"></view>
+      </view>
+      <view class="progress-labels">
+        <text>+5 / 天</text>
+        <text>连续 3 天 +15</text>
+        <text>连续 7 天 +50</text>
+      </view>
+
+      <!-- Day dots -->
+      <view class="day-dots">
+        <view wx:for="{{dayLabels}}" wx:key="*this" class="day-dot {{dayStatus[index]}}">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- Creation History -->
+    <view class="history-section">
+      <text class="section-title">创作历史</text>
+      <view class="history-grid">
+        <view
+          wx:for="{{creationHistory}}"
+          wx:key="date"
+          class="history-item"
+          data-prompt="{{item.prompt}}"
+          data-author="{{userName}}"
+          data-tone="{{item.tone}}"
+          data-date="{{item.date}}"
+          data-fileid="{{item.fileID}}"
+          bind:tap="onHistoryTap"
+        >
+          <image
+            wx:if="{{historyImages[item.fileID]}}"
+            class="history-thumb-img"
+            src="{{historyImages[item.fileID]}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="history-thumb art-tone-{{item.tone}}"></view>
+          <view class="history-body">
+            <text class="history-prompt">{{item.prompt}}</text>
+            <text class="history-date">{{item.date}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="history-empty" wx:if="{{!creationHistory.length}}">
+        <text>暂无创作记录</text>
+      </view>
+    </view>
+
+    <!-- Logout -->
+    <view class="logout-section">
+      <button class="btn-logout" bind:tap="onLogout">退出登录</button>
+    </view>
+
+  </view>
+
+</scroll-view>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI创作</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #FAFAF8;
+    width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    -webkit-font-smoothing: antialiased;
+    color: #1A1A1A;
+  }
+
+  .nav-bar {
+    height: 44px;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 0.5px solid #EBEBE5;
+  }
+  .nav-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1A1A1A;
+    letter-spacing: 1px;
+  }
+
+  .prompt-input {
+    width: 100%;
+    min-height: 108px;
+    border: 0.5px solid #E0E0DA;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    transition: border-color 0.3s;
+    line-height: 1.7;
+    color: #1A1A1A;
+    background: #FFFFFF;
+    letter-spacing: 0.2px;
+  }
+  .prompt-input::placeholder { color: #C4C4BC; }
+  .prompt-input:focus { border-color: #8C8C88; }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #A0A09A;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 0.5px solid #E0E0DA;
+    background: #FFFFFF;
+    color: #5C5C55;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+  }
+  .tag:hover { border-color: #8C8C88; color: #1A1A1A; background: #FAFAF8; }
+
+  .history-chip {
+    padding: 7px 14px;
+    background: #F5F5F0;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #6B6B63;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 0.5px solid transparent;
+    letter-spacing: 0.2px;
+  }
+  .history-chip:hover { border-color: #D0D0C8; color: #1A1A1A; }
+
+  .btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+  }
+  .btn.enabled { background: #1A1A1A; color: #FAFAF8; }
+  .btn.enabled:hover { background: #333; }
+  .btn.enabled:active { background: #000; transform: scale(0.985); }
+  .btn.disabled { background: #F0F0EB; color: #BFBFB8; cursor: not-allowed; }
+  .btn.loading { background: #1A1A1A; color: #FAFAF8; cursor: wait; opacity: 0.7; }
+
+  .result-wrap {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.35s, margin 0.45s;
+    opacity: 0;
+    margin-top: 0;
+  }
+  .result-wrap.visible { max-height: 520px; opacity: 1; margin-top: 20px; }
+
+  .result-art {
+    width: 100%;
+    height: 270px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 0.5px solid #EBEBE5;
+  }
+  .result-inner {
+    width: 100%; height: 100%;
+    background: #E8E4DC;
+  }
+  .result-inner::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.3), transparent 60%);
+    pointer-events: none;
+  }
+
+  .btn-action {
+    flex: 1;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-share { background: #1A1A1A; color: #FAFAF8; }
+  .btn-share:hover { background: #333; }
+  .btn-share:active { transform: scale(0.975); }
+  .btn-save { background: #FFFFFF; color: #1A1A1A; border: 0.5px solid #D0D0C8; }
+  .btn-save:hover { background: #FAFAF8; border-color: #8C8C88; }
+  .btn-save:active { transform: scale(0.975); }
+
+  .toast {
+    position: fixed;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-12px);
+    background: #1A1A1A;
+    color: #FAFAF8;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 999;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { background: #2D5A3D; }
+  .toast.error { background: #8B2C2C; }
+  .toast.warning { background: #6B5A20; }
+
+  .loading-overlay {
+    position: fixed; inset: 0;
+    background: rgba(250,250,248,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .loading-overlay.show { opacity: 1; pointer-events: auto; }
+  .loading-box { text-align: center; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner-lg {
+    width: 36px; height: 36px;
+    border: 2px solid #EBEBE5;
+    border-top-color: #1A1A1A;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: #F0F0EB;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: #1A1A1A;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1A1A1A;
+    min-width: 36px;
+    text-align: right;
+    letter-spacing: 0.3px;
+  }
+
+  .tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 430px;
+    height: 84px;
+    padding-bottom: 20px;
+    background: rgba(250,250,248,0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 0.5px solid #EBEBE5;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 200;
+  }
+  .tab-item { display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; padding:4px 16px; }
+  .tab-label { font-size:10px; color:#BFBFB8; font-weight:500; letter-spacing:0.5px; }
+  .tab-item.active .tab-label { color:#1A1A1A; }
+  .tab-icon { width:20px; height:20px; color:#BFBFB8; }
+  .tab-item.active .tab-icon { color:#1A1A1A; }
+
+  body::-webkit-scrollbar { width: 0; }
+  .char-hint { font-size: 11px; color: #C4C4BC; }
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <span class="nav-title">AI 创作</span>
+</div>
+
+<div style="padding:20px 18px 100px;">
+
+  <!-- Prompt input -->
+  <span class="section-label">描述画面</span>
+  <textarea
+    class="prompt-input"
+    id="promptInput"
+    placeholder="输入绘画提示词，描述画面内容、风格、色彩……"
+    maxlength="500"
+  ></textarea>
+  <div style="text-align:right;margin-top:4px;">
+    <span class="char-hint" id="charCount">0 / 500</span>
+  </div>
+
+  <!-- Templates -->
+  <div style="margin-top:24px;">
+    <span class="section-label">提示词模板</span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;" id="templateList">
+      <span class="tag" data-prompt="二次元动漫少女，JK制服，樱花飘落，新海诚风格，高画质，柔和光影">二次元动漫</span>
+      <span class="tag" data-prompt="宫崎骏风格田园风光，蓝天白云，绿色山丘，手绘水彩质感，治愈系">田园风景</span>
+      <span class="tag" data-prompt="专业人像摄影，温柔光影，浅景深，胶片质感，日系小清新">人像摄影</span>
+      <span class="tag" data-prompt="赛博朋克城市夜景，霓虹灯，雨夜街道，电影级光影，4K高清">赛博朋克</span>
+      <span class="tag" data-prompt="水墨中国山水画，云雾缭绕，古松飞瀑，留白构图，禅意">水墨国风</span>
+      <span class="tag" data-prompt="梵高后印象派风格，漩涡星空，厚涂油画质感，蓝黄对比色">油画艺术</span>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div style="margin-top:20px;" id="historySection">
+    <span class="section-label">历史提示词</span>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;" id="historyList">
+      <span class="history-chip" data-prompt="一只橘猫坐在窗台上看日落，吉卜力风格，暖色调">橘猫窗台日落</span>
+      <span class="history-chip" data-prompt="深海星空发光水母群，梦幻海洋世界，荧光蓝">深海发光水母</span>
+      <span class="history-chip" data-prompt="夕阳下的樱花树下少女与猫，温暖治愈系插画">樱花少女与猫</span>
+    </div>
+  </div>
+
+  <!-- Generate -->
+  <div style="margin-top:28px;">
+    <button class="btn disabled" id="btnGenerate" disabled>
+      <span id="btnText">开始生成</span>
+    </button>
+  </div>
+
+  <!-- Result -->
+  <div class="result-wrap" id="resultWrap">
+    <div class="result-art">
+      <div class="result-inner" id="resultInner"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn-action btn-share" id="btnShare">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        分享到展览
+      </button>
+      <button class="btn-action btn-save" id="btnSave">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+        保存至相册
+        <span style="font-size:10px;opacity:0.6;">−30</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="spinner-lg"></div>
+    <p style="font-size:14px;color:#1A1A1A;font-weight:500;">AI 正在创作</p>
+    <!-- Progress bar -->
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+      </div>
+      <span class="progress-text" id="progressPercent">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- Tab bar -->
+<div class="tab-bar">
+  <div class="tab-item">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span class="tab-label">展览</span>
+  </div>
+  <div class="tab-item active">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12,6 12,12 16,14"/></svg>
+    <span class="tab-label">创作</span>
+  </div>
+  <div class="tab-item">
+    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    <span class="tab-label">我的</span>
+  </div>
+</div>
+
+<script>
+  let generating = false;
+  let pts = 280;
+  let loggedIn = true;
+
+  const $ = id => document.getElementById(id);
+  const promptInput = $('promptInput');
+  const btnGen = $('btnGenerate');
+  const btnText = $('btnText');
+  const resultWrap = $('resultWrap');
+  const resultInner = $('resultInner');
+  const overlay = $('loadingOverlay');
+  const progressFill = $('progressFill');
+  const progressPercent = $('progressPercent');
+  const toast = $('toast');
+  const charCount = $('charCount');
+
+  promptInput.addEventListener('input', () => {
+    charCount.textContent = promptInput.value.trim().length + ' / 500';
+    updateBtn();
+  });
+
+  function updateBtn() {
+    const has = promptInput.value.trim().length > 0;
+    if (generating) {
+      btnGen.className = 'btn loading'; btnText.textContent = '生成中…'; btnGen.disabled = true;
+    } else if (has) {
+      btnGen.className = 'btn enabled'; btnText.textContent = '开始生成'; btnGen.disabled = false;
+    } else {
+      btnGen.className = 'btn disabled'; btnText.textContent = '开始生成'; btnGen.disabled = true;
+    }
+  }
+
+  // Template & history click
+  document.querySelectorAll('.tag, .history-chip').forEach(el => {
+    el.addEventListener('click', function() {
+      if (generating) return;
+      promptInput.value = this.dataset.prompt;
+      charCount.textContent = promptInput.value.length + ' / 500';
+      updateBtn();
+    });
+  });
+
+  // Generate
+  btnGen.addEventListener('click', () => {
+    if (generating || !promptInput.value.trim()) return;
+    const input = promptInput.value.trim();
+    const bad = ['暴力','色情','血腥','武器','毒品'];
+    if (bad.some(w => input.includes(w))) {
+      showToast('提示词包含违规内容，请修改', 'error'); return;
+    }
+    generating = true; updateBtn();
+    resultWrap.classList.remove('visible');
+    overlay.classList.add('show');
+
+    // Reset progress
+    progressFill.style.width = '0%';
+    progressPercent.textContent = '0%';
+
+    const totalMs = 3000 + Math.random() * 5000;
+    const startTime = Date.now();
+
+    const iv = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const pct = Math.min(Math.round((elapsed / totalMs) * 100), 99);
+      progressFill.style.width = pct + '%';
+      progressPercent.textContent = pct + '%';
+      if (pct >= 99) clearInterval(iv);
+    }, 80);
+
+    setTimeout(() => {
+      clearInterval(iv);
+      // Animate to 100%
+      progressFill.style.width = '100%';
+      progressPercent.textContent = '100%';
+
+      // Brief pause at 100% then dismiss
+      setTimeout(() => {
+        overlay.classList.remove('show');
+        generating = false; updateBtn();
+
+        const tones = ['#E8E0D8','#D8DFE4','#E4D8D8','#D8E4DC','#DCD8E0','#E0D8D0','#D0D4DC','#DCE0D4'];
+        resultInner.style.background = tones[Math.floor(Math.random() * tones.length)];
+        resultWrap.classList.add('visible');
+        addHistory(input);
+        showToast('画作生成成功', 'success');
+      }, 400);
+    }, totalMs);
+  });
+
+  // Share
+  $('btnShare').addEventListener('click', () => {
+    if (!loggedIn) { showToast('请先登录', 'warning'); return; }
+    $('btnShare').disabled = true;
+    showToast('已分享至展览广场', 'success');
+    setTimeout(() => { $('btnShare').disabled = false; }, 2000);
+  });
+
+  // Save
+  $('btnSave').addEventListener('click', () => {
+    if (!loggedIn) { showToast('请先登录', 'warning'); return; }
+    if (pts < 30) { showToast('积分不足，当前剩余 ' + pts, 'error'); return; }
+    $('btnSave').disabled = true;
+    pts -= 30;
+    localStorage.setItem('userPoints', pts);
+    showToast('已保存至相册 · 消耗 30 积分 · 剩余 ' + pts, 'success');
+    setTimeout(() => { $('btnSave').disabled = false; }, 2000);
+  });
+
+  function showToast(msg, type) {
+    toast.textContent = msg; toast.className = 'toast ' + type + ' show';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  function addHistory(text) {
+    const list = $('historyList');
+    for (const c of list.children) { if (c.dataset.prompt === text) return; }
+    const sp = document.createElement('span');
+    sp.className = 'history-chip';
+    sp.dataset.prompt = text;
+    sp.textContent = text.length > 12 ? text.slice(0,12) + '…' : text;
+    sp.addEventListener('click', function() {
+      if (generating) return;
+      promptInput.value = this.dataset.prompt;
+      charCount.textContent = promptInput.value.length + ' / 500';
+      updateBtn();
+    });
+    list.insertBefore(sp, list.firstChild);
+    if (list.children.length > 8) list.removeChild(list.lastChild);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'l') { e.preventDefault(); loggedIn = !loggedIn; showToast(loggedIn ? '已登录' : '已登出', loggedIn ? 'success' : 'warning'); }
+  });
+
+  toast.addEventListener('click', () => { toast.classList.remove('show'); clearTimeout(toast._t); });
+
+  const sp = localStorage.getItem('userPoints');
+  if (sp) pts = parseInt(sp);
+</script>
+
+</body>
+</html>
